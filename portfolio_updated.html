@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poonam Gambhire | Full Stack Developer</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec; --ink: #1a1208; --amber: #e8922a;
+      --rust: #c0440e; --sand: #e8d9c0; --muted: #7a6a55;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; width: 100%; z-index: 999; background: rgba(253,246,236,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sand); padding: 14px 0; transition: box-shadow .3s; }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-brand span { color: var(--amber); }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; transition: color .2s; padding: 4px 0; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--amber); transition: width .3s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -120px; right: -180px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(232,146,42,.18) 0%, transparent 70%); animation: pulse 6s ease-in-out infinite; }
+    .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(192,68,14,.1) 0%, transparent 70%); animation: pulse 8s ease-in-out infinite reverse; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: .7; } }
+    .hero-label { display: inline-block; background: var(--amber); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; margin-bottom: 24px; animation: fadeUp .6s ease both; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.05; font-weight: 900; letter-spacing: -2px; animation: fadeUp .6s .15s ease both; }
+    .hero h1 em { font-style: italic; color: var(--rust); }
+    .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 480px; line-height: 1.7; margin-top: 20px; animation: fadeUp .6s .3s ease both; }
+    .hero-btns { margin-top: 36px; animation: fadeUp .6s .45s ease both; display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary-custom { background: var(--ink); color: var(--cream); border: none; padding: 14px 32px; font-size: .875rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background .2s, transform .2s; }
+    .btn-primary-custom:hover { background: var(--rust); transform: translateY(-2px); color: #fff; }
+    .btn-outline-custom { border: 2px solid var(--ink); color: var(--ink); padding: 12px 32px; font-size: .875rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all .2s; }
+    .btn-outline-custom:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+    .hero-socials { margin-top: 48px; display: flex; gap: 20px; align-items: center; animation: fadeUp .6s .6s ease both; }
+    .hero-socials a { color: var(--muted); font-size: 1.1rem; transition: color .2s, transform .2s; }
+    .hero-socials a:hover { color: var(--amber); transform: translateY(-3px); }
+    .hero-socials span { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .avatar-ring { width: 320px; height: 320px; border-radius: 50%; background: linear-gradient(135deg, var(--amber), var(--rust)); display: flex; align-items: center; justify-content: center; margin: auto; position: relative; }
+    .avatar-ring::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 2px dashed var(--sand); animation: spin 20s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-inner { width: 290px; height: 290px; border-radius: 50%; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 8rem; }
+    .stat-badge { position: absolute; background: var(--ink); color: var(--cream); padding: 12px 20px; font-size: .75rem; font-weight: 700; letter-spacing: 1px; }
+    .stat-badge.top { top: 20px; right: -20px; }
+    .stat-badge.bottom { bottom: 40px; left: -30px; }
+    .stat-badge strong { display: block; font-size: 1.5rem; color: var(--amber); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    section { padding: 100px 0; }
+    .section-label { font-size: .7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
+    .divider { width: 60px; height: 3px; background: var(--amber); margin: 24px 0 48px; }
+
+    .about-section { background: var(--ink); color: var(--cream); }
+    .about-section .section-title { color: var(--cream); }
+    .about-section .divider { background: var(--rust); }
+    .about-text { font-size: 1.1rem; line-height: 1.85; color: #c8b99a; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+    .info-item { border-left: 3px solid var(--amber); padding-left: 16px; }
+    .info-item .label { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .info-item .val { font-size: 1rem; font-weight: 500; color: var(--cream); margin-top: 4px; word-break: break-all; }
+
+    .skill-chip { display: inline-block; border: 1.5px solid var(--sand); color: var(--ink); font-size: .8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 8px 18px; margin: 6px; transition: all .25s; cursor: default; }
+    .skill-chip:hover { background: var(--amber); border-color: var(--amber); color: #fff; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(232,146,42,.3); }
+    .skill-category { margin-bottom: 40px; }
+    .skill-cat-title { font-size: .7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+    .projects-section { background: var(--ink); }
+    .project-card { background: #231a10; border: 1px solid #3a2e1e; padding: 36px; position: relative; overflow: hidden; transition: transform .3s, border-color .3s; height: 100%; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: var(--amber); transition: height .4s; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--amber); }
+    .project-card:hover::before { height: 100%; }
+    .project-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: #3a2e1e; line-height: 1; margin-bottom: 16px; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+    .project-desc { color: #9a8a72; line-height: 1.75; font-size: .92rem; }
+    .project-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-tag { font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--amber); background: rgba(232,146,42,.12); padding: 4px 12px; }
+    .project-tag.mern { color: #4ade80; background: rgba(74,222,128,.12); }
+    .gh-link { display: inline-block; margin-top: 18px; font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--amber); text-decoration: none; transition: opacity .2s; margin-right: 16px; }
+    .gh-link:hover { opacity: .7; color: var(--amber); }
+    .live-link { display: inline-block; margin-top: 18px; font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4ade80; text-decoration: none; transition: opacity .2s; }
+    .live-link:hover { opacity: .7; color: #4ade80; }
+    .mern-badge { display: inline-block; background: rgba(74,222,128,.15); color: #4ade80; font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; margin-bottom: 12px; border: 1px solid rgba(74,222,128,.3); }
+
+    .edu-timeline { position: relative; }
+    .edu-timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--sand); }
+    .edu-item { padding-left: 64px; position: relative; margin-bottom: 48px; }
+    .edu-dot { position: absolute; left: 12px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--amber); }
+    .edu-period { font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    .edu-school { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; }
+    .edu-degree { color: var(--muted); margin-top: 4px; font-size: .95rem; }
+    .edu-score { display: inline-block; background: var(--ink); color: var(--cream); font-size: .75rem; font-weight: 700; padding: 4px 12px; margin-top: 10px; }
+
+    .cert-card { border: 1.5px solid var(--sand); padding: 28px; transition: all .25s; background: #fff; }
+    .cert-card:hover { border-color: var(--amber); box-shadow: 0 8px 32px rgba(232,146,42,.1); transform: translateY(-3px); }
+    .cert-icon { font-size: 1.8rem; color: var(--amber); margin-bottom: 16px; }
+    .cert-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .cert-org { font-size: .85rem; color: var(--muted); }
+
+    .contact-section { background: var(--ink); color: var(--cream); }
+    .contact-section .section-title { color: var(--cream); }
+    .contact-section .divider { background: var(--rust); }
+    .contact-item { display: flex; align-items: center; gap: 20px; padding: 24px; border: 1px solid #3a2e1e; margin-bottom: 16px; transition: border-color .2s; }
+    .contact-item:hover { border-color: var(--amber); }
+    .contact-item .icon { width: 48px; height: 48px; background: rgba(232,146,42,.15); display: flex; align-items: center; justify-content: center; color: var(--amber); font-size: 1.2rem; flex-shrink: 0; }
+    .contact-item .info .lbl { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: #5a4a38; }
+    .contact-item .info .val { color: var(--cream); font-weight: 500; margin-top: 2px; }
+    .contact-item .info a { color: var(--cream); text-decoration: none; }
+    .contact-item .info a:hover { color: var(--amber); }
+
+    footer { background: #100c06; color: #5a4a38; text-align: center; padding: 32px; font-size: .8rem; letter-spacing: 1px; }
+    footer span { color: var(--amber); }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero { text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-socials { justify-content: center; }
+      .avatar-ring { width: 220px; height: 220px; }
+      .avatar-inner { width: 198px; height: 198px; font-size: 5rem; }
+      .stat-badge { display: none; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="nav-brand" href="#hero">Poonam<span>.</span></a>
+    <div class="nav-links d-none d-md-flex gap-4">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <div class="hero-label">Full Stack Developer</div>
+        <h1>Hi, I'm<br/><em>Poonam</em><br/>Gambhire</h1>
+        <p class="hero-sub">Building full-stack web applications with MERN Stack — React, Node.js, MongoDB, Express — with a passion for clean UI and scalable backend systems.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary-custom">View Projects</a>
+          <a href="#contact" class="btn-outline-custom">Contact Me</a>
+        </div>
+        <div class="hero-socials">
+          <span>Find me on</span>
+          <a href="mailto:poonamgambhire00@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/poonammgambhire" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/poonam-gambhire" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-avatar" style="position:relative;">
+          <div class="avatar-ring">
+            <div class="avatar-inner">👩‍💻</div>
+          </div>
+          <div class="stat-badge top"><strong>8.21</strong>CGPA</div>
+          <div class="stat-badge bottom"><strong>8+</strong>Projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container reveal">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="divider"></div>
+    <div class="row gy-4">
+      <div class="col-lg-7">
+        <p class="about-text">I'm a Computer Engineering graduate from Matoshri College of Engineering, Nashik, with a strong foundation in full stack web development. I specialize in building end-to-end web applications using the MERN Stack — MongoDB, Express.js, React.js, and Node.js.</p>
+        <p class="about-text mt-4">With hands-on experience in JWT authentication, Socket.IO real-time communication, Redis caching, Docker containerization, and Cloudinary image management — I build scalable, production-ready applications.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="info-grid">
+          <div class="info-item"><div class="label">Location</div><div class="val">Pune, Maharashtra</div></div>
+          <div class="info-item"><div class="label">Degree</div><div class="val">B.E. Computer Engineering</div></div>
+          <div class="info-item"><div class="label">Email</div><div class="val">poonamgambhire00@gmail.com</div></div>
+          <div class="info-item"><div class="label">Phone</div><div class="val">+91 9028208574</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <div class="section-label">What I Know</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="divider"></div>
+    <div class="row gy-4">
+      <div class="col-md-6">
+        <div class="skill-category">
+          <div class="skill-cat-title">Languages & Markup</div>
+          <span class="skill-chip">HTML</span><span class="skill-chip">CSS</span><span class="skill-chip">JavaScript</span><span class="skill-chip">C</span><span class="skill-chip">SQL</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="skill-category">
+          <div class="skill-cat-title">Frameworks & Libraries</div>
+          <span class="skill-chip">React JS</span><span class="skill-chip">Redux</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">Express JS</span><span class="skill-chip">Socket.IO</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="skill-category">
+          <div class="skill-cat-title">Backend & Database</div>
+          <span class="skill-chip">Node JS</span><span class="skill-chip">MongoDB</span><span class="skill-chip">Redis</span><span class="skill-chip">JWT</span><span class="skill-chip">bcrypt</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="skill-category">
+          <div class="skill-cat-title">Tools & Technologies</div>
+          <span class="skill-chip">Git</span><span class="skill-chip">GitHub</span><span class="skill-chip">Docker</span><span class="skill-chip">Cloudinary</span><span class="skill-chip">Multer</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="skill-category">
+          <div class="skill-cat-title">Concepts</div>
+          <span class="skill-chip">REST API</span><span class="skill-chip">Responsive Design</span><span class="skill-chip">CI/CD</span><span class="skill-chip">OAuth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="container reveal">
+    <div class="section-label">What I Built</div>
+    <h2 class="section-title" style="color:var(--cream)">Projects</h2>
+    <div class="divider"></div>
+    <div class="row gy-4">
+
+      <!-- MERN Projects -->
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="mern-badge">⚡ MERN Stack</div>
+          <div class="project-num">01</div>
+          <div class="project-title">Blog Website</div>
+          <p class="project-desc">A full-stack Blog application with JWT authentication, bcrypt password security, CRUD operations, image upload with Cloudinary & Multer, and real-time features.</p>
+          <div class="project-tags">
+            <span class="project-tag mern">React JS</span>
+            <span class="project-tag mern">Node JS</span>
+            <span class="project-tag mern">MongoDB</span>
+            <span class="project-tag mern">JWT</span>
+            <span class="project-tag mern">Cloudinary</span>
+          </div>
+          <a href="https://blog-frontend-nine-gray.vercel.app/" target="_blank" class="live-link"><i class="fas fa-external-link-alt" style="margin-right:6px;"></i>Live Demo</a>
+          <a href="https://github.com/poonammgambhire/Blog_Website" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>GitHub</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="mern-badge">⚡ MERN Stack</div>
+          <div class="project-num">02</div>
+          <div class="project-title">Chat Application</div>
+          <p class="project-desc">A real-time chat application with Socket.IO, JWT authentication, private & group chat, online/offline status, typing indicators, and image sharing.</p>
+          <div class="project-tags">
+            <span class="project-tag mern">React JS</span>
+            <span class="project-tag mern">Node JS</span>
+            <span class="project-tag mern">MongoDB</span>
+            <span class="project-tag mern">Socket.IO</span>
+            <span class="project-tag mern">JWT</span>
+          </div>
+          <a href="https://chat-app-frontend-kappa-rosy.vercel.app" target="_blank" class="live-link"><i class="fas fa-external-link-alt" style="margin-right:6px;"></i>Live Demo</a>
+          <a href="https://github.com/poonammgambhire/Chat_App_Frontend" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>GitHub</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="mern-badge">⚡ MERN Stack</div>
+          <div class="project-num">03</div>
+          <div class="project-title">E-Commerce App</div>
+          <p class="project-desc">A full-stack E-Commerce application with JWT auth, product management, shopping cart, order tracking, Redux state management, and Cloudinary image upload.</p>
+          <div class="project-tags">
+            <span class="project-tag mern">React JS</span>
+            <span class="project-tag mern">Node JS</span>
+            <span class="project-tag mern">MongoDB</span>
+            <span class="project-tag mern">Redux</span>
+            <span class="project-tag mern">JWT</span>
+          </div>
+          <a href="https://new-e-commerce-frontend.vercel.app" target="_blank" class="live-link"><i class="fas fa-external-link-alt" style="margin-right:6px;"></i>Live Demo</a>
+          <a href="https://github.com/poonammgambhire/Ecommerce_App" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>GitHub</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="project-num">04</div>
+          <div class="project-title">Gearshift Cars</div>
+          <p class="project-desc">A rental car platform with a user UI and full admin panel. Users browse cars and make enquiries; admins add/remove vehicles via JSON API servers.</p>
+          <div class="project-tags">
+            <span class="project-tag">React JS</span><span class="project-tag">Bootstrap</span><span class="project-tag">API</span><span class="project-tag">Admin Panel</span>
+          </div>
+          <a href="https://github.com/poonammgambhire/Gearshift-project" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="project-num">05</div>
+          <div class="project-title">Food Delivery Website</div>
+          <p class="project-desc">A responsive food delivery web interface featuring menu browsing, food listings, and a smooth ordering UI built for an excellent user experience.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">Bootstrap</span><span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/poonammgambhire/Food_Delivery_Website" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="project-num">06</div>
+          <div class="project-title">Edutech Project</div>
+          <p class="project-desc">An educational technology website with a clean, responsive layout designed to deliver learning content effectively across all devices.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">Bootstrap</span>
+          </div>
+          <a href="https://github.com/poonammgambhire/Edutech_Project" target="_blank" class="gh-link"><i class="fab fa-github" style="margin-right:6px;"></i>View on GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container reveal">
+    <div class="section-label">My Journey</div>
+    <h2 class="section-title">Education</h2>
+    <div class="divider"></div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-period">2021 – 2024</div>
+        <div class="edu-school">Matoshri College of Engineering & Research Center</div>
+        <div class="edu-degree">B.E. Computer Engineering — Nashik, Pune</div>
+        <div class="edu-score">CGPA: 8.21</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-period">2019 – 2020</div>
+        <div class="edu-school">Karmaveer Bhaurao Patil College</div>
+        <div class="edu-degree">HSC (12th) — Nashik</div>
+        <div class="edu-score">72.46%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-period">2017 – 2018</div>
+        <div class="edu-school">Madhyamik Vidya Mandir</div>
+        <div class="edu-degree">SSC (10th) — Nashik</div>
+        <div class="edu-score">83.00%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="padding:80px 0; background:var(--sand);" id="certifications">
+  <div class="container reveal">
+    <div class="section-label">Achievements</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="divider"></div>
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="cert-name">Employability Skill Program</div>
+          <div class="cert-org">NANDI Foundation</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fab fa-python"></i></div>
+          <div class="cert-name">Python Fundamentals for Beginners</div>
+          <div class="cert-org">Great Learning</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-robot"></i></div>
+          <div class="cert-name">International AI Summit 2K22</div>
+          <div class="cert-org">GHRCEM</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-5">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Internship & Training</h2>
+      <div class="divider"></div>
+      <div class="row gy-4">
+        <div class="col-lg-6">
+          <div class="project-card" style="background:var(--ink); border-color:#3a2e1e; height:100%;">
+            <div class="project-num" style="color:#3a2e1e;">01</div>
+            <div class="project-title">Web Developer Intern</div>
+            <div style="color:var(--amber); font-size:.8rem; letter-spacing:1px; margin-bottom:12px;">TNS INDIA FOUNDATION &nbsp;|&nbsp; July – Aug 2023</div>
+            <p class="project-desc">Learned web development terminologies and explored various Java libraries. Worked with HTML, CSS, Bootstrap, and JavaScript to build frontend interfaces.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="project-card" style="background:var(--ink); border-color:#3a2e1e; height:100%;">
+            <div class="project-num" style="color:#3a2e1e;">02</div>
+            <div class="project-title">MERN Stack Course</div>
+            <div style="color:var(--amber); font-size:.8rem; letter-spacing:1px; margin-bottom:12px;">SPEEDUP INFOTECH, PUNE &nbsp;|&nbsp; Jan – July 2025 &nbsp;|&nbsp; 6 Months</div>
+            <p class="project-desc">Completed an intensive 6-month full stack MERN development course. Gained hands-on experience building end-to-end web applications using the complete MERN stack.</p>
+            <div class="project-tags" style="margin-top:16px;">
+              <span class="project-tag">React JS</span>
+              <span class="project-tag">Node JS</span>
+              <span class="project-tag">Express JS</span>
+              <span class="project-tag">MongoDB</span>
+              <span class="project-tag">Socket.IO</span>
+              <span class="project-tag">JWT</span>
+              <span class="project-tag">Docker</span>
+              <span class="project-tag">Redis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="divider"></div>
+    <div class="row gy-4">
+      <div class="col-lg-6">
+        <p style="color:#9a8a72; font-size:1.05rem; line-height:1.8; margin-bottom:32px;">I'm open to new opportunities and collaborations. Feel free to reach out — I'd love to connect!</p>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-envelope"></i></div>
+          <div class="info"><div class="lbl">Email</div><div class="val"><a href="mailto:poonamgambhire00@gmail.com">poonamgambhire00@gmail.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-phone"></i></div>
+          <div class="info"><div class="lbl">Phone</div><div class="val">+91 9028208574</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info"><div class="lbl">Location</div><div class="val">Pune, Maharashtra, India</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fab fa-github"></i></div>
+          <div class="info"><div class="lbl">GitHub</div><div class="val"><a href="https://github.com/poonammgambhire" target="_blank">github.com/poonammgambhire</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fab fa-linkedin-in"></i></div>
+          <div class="info"><div class="lbl">LinkedIn</div><div class="val"><a href="https://linkedin.com/in/poonam-gambhire" target="_blank">poonam-gambhire</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Poonam Gambhire</span>. Crafted with ❤️ by a Full Stack Developer.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
